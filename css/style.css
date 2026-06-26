@@ -1,0 +1,196 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none; /* Prevent text selection */
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000;
+    font-family: 'Courier New', Courier, monospace; /* Retro-ish font */
+    color: #fff;
+    touch-action: none; /* Prevent scrolling on mobile */
+}
+
+#game-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none; /* Let clicks pass through to game/touch area mostly */
+}
+
+#hud {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    gap: 40px;
+    font-weight: bold;
+    font-size: 24px;
+    text-shadow: 2px 2px 0 #000, 0 0 10px rgba(255, 255, 0, 0.5);
+    z-index: 11;
+}
+
+#score, #high-score {
+    color: #ffff00;
+}
+
+#minimap-container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 200px;
+    height: 200px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #0022ff;
+    border-radius: 5px;
+    box-shadow: 0 0 15px rgba(0, 34, 255, 0.5);
+    z-index: 11;
+}
+
+#minimap {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+#lives-container {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 11;
+}
+
+.life-icon {
+    width: 30px;
+    height: 30px;
+    background-color: #ffff00;
+    border-radius: 50%;
+    position: relative;
+}
+.life-icon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    background-color: transparent;
+    border-top: 15px solid transparent;
+    border-bottom: 15px solid transparent;
+    border-right: 15px solid #000;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    pointer-events: auto; /* Buttons need clicks */
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+#main-message {
+    font-size: 64px;
+    color: #ffff00;
+    margin-bottom: 10px;
+    text-shadow: 0 0 20px rgba(255, 255, 0, 0.8);
+    text-align: center;
+}
+
+#sub-message {
+    font-size: 24px;
+    color: #aaa;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.controls-info {
+    font-size: 16px;
+    color: #888;
+    margin-bottom: 40px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+#start-btn {
+    padding: 15px 40px;
+    font-size: 24px;
+    font-weight: bold;
+    font-family: inherit;
+    color: #000;
+    background-color: #ffff00;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 255, 0, 0.6);
+    transition: transform 0.1s, box-shadow 0.2s;
+}
+
+#start-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(255, 255, 0, 0.9);
+}
+
+#start-btn:active {
+    transform: scale(0.95);
+}
+
+#touch-area {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: auto; /* Catch touch events */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    #hud {
+        font-size: 16px;
+        top: 10px;
+        left: 10px;
+        gap: 20px;
+    }
+
+    #minimap-container {
+        width: 120px;
+        height: 120px;
+        top: 10px;
+        right: 10px;
+    }
+
+    #main-message {
+        font-size: 40px;
+    }
+}
