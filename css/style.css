@@ -31,7 +31,7 @@ body, html {
     width: 100%;
     height: 100%;
     z-index: 10;
-    pointer-events: none; /* Let clicks pass through to game/touch area mostly */
+    pointer-events: none;
 }
 
 #hud {
@@ -111,7 +111,8 @@ body, html {
     justify-content: center;
     align-items: center;
     z-index: 20;
-    pointer-events: auto; /* Buttons need clicks */
+    cursor: pointer;
+    pointer-events: auto;
 }
 
 .overlay.hidden {
@@ -153,6 +154,9 @@ body, html {
     cursor: pointer;
     box-shadow: 0 0 15px rgba(255, 255, 0, 0.6);
     transition: transform 0.1s, box-shadow 0.2s;
+    pointer-events: auto; /* ensure button gets clicks */
+    position: relative;
+    z-index: 30;
 }
 
 #start-btn:hover {
@@ -171,7 +175,7 @@ body, html {
     width: 100%;
     height: 100%;
     z-index: 5;
-    pointer-events: auto; /* Catch touch events */
+    pointer-events: none; /* Let overlay catch clicks initially, player.js will re-enable later if needed, or we just rely on window events for keyboard and general touch events on the document instead */
 }
 
 /* Responsive adjustments */

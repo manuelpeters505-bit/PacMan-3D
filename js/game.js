@@ -40,14 +40,23 @@ export class Game {
         this.highScoreEl.innerText = this.highScore;
         this.updateLivesUI();
 
-        document.getElementById('start-btn').addEventListener('click', () => {
+        const overlay = document.getElementById('message-overlay');
+        const startBtn = document.getElementById('start-btn');
+
+        const handleStart = () => {
+            if (this.gameState === 'PLAYING') return; // Ignore if already playing
+
             this.audio.init(); // Must be triggered by user interaction
             if (this.gameState === 'GAMEOVER') {
                 this.resetGameFull();
             } else {
                 this.startGame();
             }
-        });
+        };
+
+        // Allow clicking either the button or the entire overlay
+        startBtn.addEventListener('click', handleStart);
+        overlay.addEventListener('click', handleStart);
     }
 
     setupGame() {

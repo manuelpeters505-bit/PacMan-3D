@@ -77,17 +77,17 @@ export class Player {
             }
         });
 
-        // Touch (Swipe)
+        // Touch (Swipe) on the whole document to ensure it works
         let touchStartX = 0;
         let touchStartY = 0;
-        const touchArea = document.getElementById('touch-area');
 
-        touchArea.addEventListener('touchstart', (e) => {
+        document.addEventListener('touchstart', (e) => {
+            // Only process swipe if game is running (optional, but good practice)
             touchStartX = e.changedTouches[0].screenX;
             touchStartY = e.changedTouches[0].screenY;
         }, { passive: true });
 
-        touchArea.addEventListener('touchend', (e) => {
+        document.addEventListener('touchend', (e) => {
             const touchEndX = e.changedTouches[0].screenX;
             const touchEndY = e.changedTouches[0].screenY;
             this.handleSwipe(touchStartX, touchStartY, touchEndX, touchEndY);
