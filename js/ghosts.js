@@ -1,7 +1,7 @@
 // ghosts.js
 // Handles Ghost creation, AI (Chase, Scatter, Frightened), and movement
 
-export class Ghost {
+class Ghost {
     constructor(scene, map, type, startX, startZ, color) {
         this.scene = scene;
         this.map = map;

@@ -1,7 +1,7 @@
 // map.js
 // Handles parsing the maze, generating 3D meshes for walls and items, and collision grid
 
-export class GameMap {
+class GameMap {
     constructor(scene) {
         this.scene = scene;
 

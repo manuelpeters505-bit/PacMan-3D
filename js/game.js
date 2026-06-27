@@ -1,14 +1,8 @@
 // game.js
 // Main game loop, scoring, state management (start, play, game over)
 
-import { Engine3D } from './engine.js';
-import { GameMap } from './map.js';
-import { Player } from './player.js';
-import { Ghost } from './ghosts.js';
-import { AudioSystem } from './audio.js';
-import { Minimap } from './minimap.js';
 
-export class Game {
+class Game {
     constructor() {
         this.engine = new Engine3D('game-container');
         this.map = new GameMap(this.engine.scene);

@@ -1,7 +1,7 @@
 // minimap.js
 // Renders the 2D overhead map to an HTML canvas
 
-export class Minimap {
+class Minimap {
     constructor(map, player, ghosts) {
         this.map = map;
         this.player = player;

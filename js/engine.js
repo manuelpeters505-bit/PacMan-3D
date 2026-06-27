@@ -1,7 +1,7 @@
 // engine.js
 // Handles Three.js setup, rendering, scene, and camera
 
-export class Engine3D {
+class Engine3D {
     constructor(containerId) {
         this.container = document.getElementById(containerId);
 

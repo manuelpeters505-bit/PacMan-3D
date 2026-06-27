@@ -1,7 +1,7 @@
 // player.js
 // Handles player movement, camera updating, input processing, and pellet consumption
 
-export class Player {
+class Player {
     constructor(camera, gameMap) {
         this.camera = camera;
         this.map = gameMap;

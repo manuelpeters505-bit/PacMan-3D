@@ -1,7 +1,7 @@
 // audio.js
 // Uses Web Audio API to generate synthetic retro/modern sounds
 
-export class AudioSystem {
+class AudioSystem {
     constructor() {
         this.ctx = null;
         this.initialized = false;
