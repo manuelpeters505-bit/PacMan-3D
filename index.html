@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PacMan 3D First-Person</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Load Three.js from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div id="game-container"></div>
+
+    <div id="ui-layer">
+        <div id="hud">
+            <div id="score-container">
+                <div>SCORE</div>
+                <div id="score">0</div>
+            </div>
+            <div id="high-score-container">
+                <div>HIGH SCORE</div>
+                <div id="high-score">0</div>
+            </div>
+        </div>
+
+        <div id="minimap-container">
+            <canvas id="minimap"></canvas>
+        </div>
+
+        <div id="lives-container">
+            <!-- Lives will be dynamically added here as UI elements -->
+        </div>
+
+        <div id="message-overlay" class="overlay">
+            <h1 id="main-message">PAC-MAN 3D</h1>
+            <p id="sub-message">Klicke oder tippe um zu starten</p>
+            <div class="controls-info">
+                Desktop: WASD oder Pfeiltasten<br>
+                Mobile: Wischen (Swipe) in die gewünschte Richtung
+            </div>
+            <button id="start-btn">START</button>
+        </div>
+
+        <!-- Mobile Swipe Area Overlay (invisible) -->
+        <div id="touch-area"></div>
+    </div>
+
+    <script src="js/engine.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/ghosts.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/minimap.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
